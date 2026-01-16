@@ -33,7 +33,7 @@ function Login() {
   };
 
   const handleGitHubLogin = () => {
-    const clientId = "Ov23liu4nLpR7guHNAiV";
+    const clientId = "";
     const redirectUri = "http://localhost:3000";
     const githubAuthUrl = `https://github.com/login/oauth/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&scope=user:email&prompt=select_account`;
     window.location.href = githubAuthUrl;
@@ -43,7 +43,7 @@ function Login() {
     const urlParams = new URLSearchParams(window.location.search);
     const code = urlParams.get("code");
     if (code && !user) {
-      // Send code to backend to exchange for access token and fetch user data
+      
       fetch('http://localhost:5000/api/auth/github', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
